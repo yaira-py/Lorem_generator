@@ -1,0 +1,42 @@
+import random
+
+class LoremGen():
+  def __init__(self):
+    self.words = ["lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do", "eiusmod", "tempor"]
+
+  def make_sentence(self):
+    count= random.randint(5,10)
+    chosen=random.choices(self.words,k=count)
+    space_joint= " ".join(chosen)
+    finish_sen= space_joint.capitalize()+"."
+    return finish_sen
+
+  def gen_paragraph(self,count):
+    paragraph_list=[]
+    for c in range(count):
+      paragraph_list.append(self.make_sentence())
+    return " ".join(paragraph_list)
+engine=LoremGen()
+
+while True:
+  print("=== LOREM IPSUM CENTRAL ===")
+  print("1.make sentence\n 2.generate paragraph\n 3.exit\n")
+  choice=input("select: ").strip()
+  if choice=="1":
+     result=engine.make_sentence()
+     print(result)
+
+  elif choice=="2":
+    ur_choice=input("how many sentences do u ").strip()
+    try:
+      num=int(ur_choice)
+      paragraph=engine.gen_paragraph(num)
+      print(paragraph)
+    except ValueError:
+      print("pls only type whole number")
+  elif choice=="3":
+    break
+
+  else:
+    print("invalid choice")
+
